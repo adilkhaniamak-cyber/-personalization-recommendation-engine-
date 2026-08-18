@@ -1,0 +1,32 @@
+import streamlit as st
+import pandas as pd
+import numpy as np
+
+st.set_page_config(page_title="Personalization & CTR Engine", layout="wide")
+st.title("🎯 Customer Recommendation & CTR Optimization Engine")
+st.markdown("Content personalization and dynamic segmentation pipeline.")
+
+user_segment = st.selectbox("Select Audience Segment", [
+    "Enterprise Creative Professional", 
+    "SMB Digital Marketer", 
+    "Freelance Designer", 
+    "Education / Student"
+])
+
+st.subheader("Recommended Assets & Predicted CTR")
+
+data = {
+    "Enterprise Creative Professional": [
+        {"Asset": "Cloud Collaboration Suite", "Predicted CTR": "8.4%", "Strategy": "High-Intent Upsell"},
+        {"Asset": "Generative Fill Plugin", "Predicted CTR": "12.1%", "Strategy": "Feature Adoption"},
+        {"Asset": "Enterprise Asset Manager", "Predicted CTR": "5.6%", "Strategy": "Retention Outreach"}
+    ],
+    "SMB Digital Marketer": [
+        {"Asset": "Campaign Analytics Dashboard", "Predicted CTR": "10.2%", "Strategy": "Conversion Boost"},
+        {"Asset": "Automated Content Scheduler", "Predicted CTR": "7.9%", "Strategy": "Engagement"},
+        {"Asset": "Social Ad Creative Kit", "Predicted CTR": "6.1%", "Strategy": "Cross-Sell"}
+    ]
+}
+
+recs = data.get(user_segment, data["Enterprise Creative Professional"])
+st.table(pd.DataFrame(recs))
